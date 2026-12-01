@@ -53,3 +53,25 @@ const SUPABASE_URL = "https://cechfejbrrrvrjiekxep.supabase.co";
       btn.disabled = false; btn.textContent = '무료 진단 신청하기 →';
     }
   });
+
+  // ===== 업종 탭 =====
+  const openTab = (id) => {
+    document.querySelectorAll('.itab').forEach(b => { const on = b.dataset.tab === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    document.querySelectorAll('.ipanel').forEach(p => p.classList.toggle('on', p.id === id));
+  };
+  document.querySelectorAll('.itab').forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+  document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', (e) => {
+    e.preventDefault(); openTab(a.dataset.open);
+    document.getElementById('industry').scrollIntoView({ behavior: 'smooth' });
+    history.replaceState(null, '', '#' + a.dataset.open);
+  }));
+  const h = location.hash.replace('#', '');
+  if (h === 'clinic' || h === 'academy') { openTab(h); setTimeout(() => document.getElementById('industry').scrollIntoView(), 50); }
+
+  // ===== 업종별 진단 신청 버튼 → 폼으로 이동 + 업종 자동 선택 =====
+  document.querySelectorAll('.go-apply').forEach(b => b.addEventListener('click', () => {
+    const r = f.querySelector('input[name="industry"][value="' + b.dataset.industry + '"]');
+    if (r) r.checked = true;
+    f.dataset.page = b.dataset.page;
+    document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+  }));

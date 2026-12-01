@@ -1,5 +1,17 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/clinic",
+      "destination": "/#clinic",
+      "permanent": false
+    },
+    {
+      "source": "/academy",
+      "destination": "/#academy",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
