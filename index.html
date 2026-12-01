@@ -3,519 +3,599 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>라린리브레 | AI 빌더 · 25년 편집디자이너</title>
-<meta name="description" content="25년 편집디자이너가 AI로 일하는 법을 다시 배우고, 직접 만들어 본 것만 알려드립니다. 혼자 일하는 사장님을 위한 AI 강의 · 블로그 마케팅.">
-<meta property="og:title" content="라린리브레 | AI 빌더 · 25년 편집디자이너">
-<meta property="og:description" content="혼자 일하는 사장님의 블로그와 인스타를, AI로 오래 남게. AI 강의 대기 신청 받는 중.">
+<title>라린리브레 | 25년차 편집디자이너가 직접 쓰는 블로그대행</title>
+<meta name="description" content="글을 쓰기 전에, 브랜드의 방향부터. 25년차 편집디자이너가 분석과 설계부터 직접 하는 1인 브랜드 블로그대행 라린리브레. 블로그 무료 진단 신청.">
+<meta property="og:title" content="라린리브레 | 25년차 편집디자이너가 직접 쓰는 블로그대행">
+<meta property="og:description" content="글을 쓰기 전에, 브랜드의 방향부터. 블로그 무료 진단을 신청하세요.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="/og.png">
-<meta name="theme-color" content="#1c2320">
+<meta property="og:image" content="https://larene-livre.vercel.app/og.png">
+<meta name="theme-color" content="#0f0c29">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root{
-    --bg:#f6f4ef; --paper:#fffdf9; --ink:#1c2320; --sub:#5d6762; --line:#d8ddd8;
-    --green:#2f5d4a; --green-2:#e5eee8; --leaf:#7fa38f; --orange:#d9632b;
+    --night:#0f0c29; --night2:#1b1638; --night3:#26204a;
+    --violet:#7357e0; --violet-d:#5d43c9; --logo:#8e80d6; --lav:#bdadf2; --lav-bg:#efedf7; --lav-line:#ddd8f0;
+    --ink:#1a1730; --sub:#615c78; --white:#fff; --kakao:#fee500; --kakao-ink:#3c1e1e;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:#fff;line-height:1.7;font-size:16px;word-break:keep-all;-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  .en{font-family:'Oswald','Pretendard',sans-serif;letter-spacing:.02em}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 
   /* nav */
-  nav{position:sticky;top:0;z-index:20;background:rgba(246,244,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
-  .logo b{font-family:'Oswald';font-weight:500;font-size:21px;letter-spacing:.08em}
-  .logo span{font-size:12.5px;color:var(--sub)}
-  .menu{display:flex;gap:26px;align-items:center;font-size:14.5px}
-  .menu a{text-decoration:none;color:var(--sub)}
-  .menu a:hover{color:var(--ink)}
-  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:2px;padding:13px 22px;font-size:15px;transition:.2s;border:1.5px solid var(--ink);cursor:pointer;font-family:inherit}
-  .btn-dark{background:var(--ink);color:#fff}
-  .btn-dark:hover{background:var(--green);border-color:var(--green)}
-  .btn-line{background:transparent;color:var(--ink)}
-  .btn-line:hover{background:var(--ink);color:#fff}
-  .menu .btn{padding:9px 16px;font-size:14px;color:#fff}
+  nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:.25s}
+  nav.scrolled{background:rgba(15,12,41,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+  .brand b{font-size:20px;font-weight:900;letter-spacing:-.03em}
+  .brand small{font-size:12px;color:var(--lav);letter-spacing:.04em;font-weight:500}
+  .menu{display:flex;gap:26px;align-items:center;font-size:14.5px;color:#cfc9ea}
+  .menu a{text-decoration:none}
+  .menu a:hover{color:#fff}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;border-radius:999px;padding:15px 28px;font-size:16px;transition:.2s;border:0;cursor:pointer;font-family:inherit;letter-spacing:-.02em}
+  .pill.violet{background:var(--violet);color:#fff;box-shadow:0 10px 30px rgba(115,87,224,.35)}
+  .pill.violet:hover{background:var(--violet-d);transform:translateY(-1px)}
+  .pill.kakao{background:var(--kakao);color:var(--kakao-ink)}
+  .pill.kakao:hover{filter:brightness(.97);transform:translateY(-1px)}
+  .pill.white{background:#fff;color:var(--ink)}
+  .pill.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+  .pill.ghost:hover{border-color:#fff}
+  .menu .pill{padding:10px 18px;font-size:14px}
 
   /* hero */
-  .hero{padding:88px 0 72px;border-bottom:1px solid var(--ink)}
-  .kicker{font-family:'Oswald';font-size:13px;letter-spacing:.32em;color:var(--green);text-transform:uppercase}
-  .hero h1{font-size:clamp(38px,6.2vw,76px);line-height:1.12;letter-spacing:-.045em;font-weight:800;margin:22px 0 26px}
-  .hero h1 em{font-style:normal;color:var(--green)}
-  .hero h1 .thin{font-weight:300}
-  .hero p.sub{font-size:clamp(16px,1.6vw,19px);color:var(--sub);max-width:620px}
-  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
-  .hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:end}
-  .big25{font-family:'Oswald';font-weight:300;font-size:clamp(150px,20vw,260px);line-height:.8;color:var(--ink);letter-spacing:-.04em;text-align:right;position:relative}
-  .big25 small{display:block;font-size:14px;letter-spacing:.3em;color:var(--sub);margin-top:22px;font-weight:500}
-  .big25 i{position:absolute;right:0;top:-18px;font-style:normal;font-size:13px;letter-spacing:.25em;color:var(--green);font-weight:500}
+  .hero{background:radial-gradient(circle at 78% 42%, #3b2f86 0%, #1d1748 26%, var(--night) 55%);color:#fff;padding:150px 0 110px;position:relative;overflow:hidden}
+  .hero .wrap{position:relative;z-index:2}
+  .rings{position:absolute;right:max(4vw, calc(50% - 560px));top:50%;transform:translateY(-50%);width:460px;height:460px;z-index:1}
+  .rings span{position:absolute;inset:0;border:1px solid rgba(189,173,242,.22);border-radius:50%}
+  .rings span:nth-child(2){inset:80px}
+  .rings span:nth-child(3){inset:160px;border-color:rgba(189,173,242,.12)}
+  .rings svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:auto;filter:drop-shadow(0 0 40px rgba(142,128,214,.55))}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--lav);background:rgba(189,173,242,.1);border:1px solid rgba(189,173,242,.25);padding:7px 14px;border-radius:999px}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--logo);display:block}
+  .hero h1{font-size:clamp(40px,6.4vw,78px);font-weight:900;letter-spacing:-.055em;line-height:1.15;margin:26px 0 24px}
+  .hero h1 span{color:var(--lav)}
+  .hero p.lead{font-size:clamp(16px,1.7vw,19px);color:#d5d0ec;max-width:560px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:38px}
+  .hero .sns{display:flex;gap:16px;margin-top:26px;font-size:14px;color:#a9a3c9}
+  .hero .sns a{text-decoration:none;border-bottom:1px solid rgba(169,163,201,.4)}
+  .hero .sns a:hover{color:#fff}
 
-  .strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
-  .strip div{padding:26px 22px;border-right:1px solid var(--line)}
-  .strip div:last-child{border-right:0}
-  .strip b{font-family:'Oswald';font-weight:500;font-size:30px;display:block;line-height:1.1}
-  .strip span{font-size:13.5px;color:var(--sub)}
+  /* quick menu */
+  .quick{background:var(--lav-bg);padding:64px 0 70px}
+  .quick h2{font-size:22px;font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:6px;margin-bottom:34px}
+  .quick h2 i{width:7px;height:7px;border-radius:50%;background:var(--violet);display:block}
+  .qgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .qitem{display:flex;flex-direction:column;align-items:center;gap:14px;text-decoration:none;font-weight:800;font-size:15.5px;letter-spacing:-.03em}
+  .qitem .c{width:104px;height:104px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(115,87,224,.28);transition:.25s}
+  .qitem:hover .c{transform:translateY(-4px);background:var(--violet-d)}
+  .qitem svg{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-  section{padding:96px 0;border-bottom:1px solid var(--line)}
-  .sec-head{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:48px}
-  .sec-no{font-family:'Oswald';font-size:13px;letter-spacing:.3em;color:var(--green);padding-top:10px;border-top:2px solid var(--ink)}
-  .sec-head h2{font-size:clamp(28px,3.6vw,42px);line-height:1.25;letter-spacing:-.035em;font-weight:800}
-  .sec-head p{color:var(--sub);margin-top:14px;max-width:640px}
+  section{padding:110px 0}
+  .tag{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--violet);text-transform:uppercase}
+  .h2{font-size:clamp(30px,3.8vw,44px);font-weight:900;letter-spacing:-.05em;line-height:1.28;margin:12px 0 16px}
+  .h2 span{color:var(--violet)}
+  .desc{color:var(--sub);font-size:17px;max-width:640px}
+  .center{text-align:center}
+  .center .desc{margin:0 auto}
 
-  /* story */
-  .story{display:grid;grid-template-columns:200px 1fr 1fr;gap:40px}
-  .story .quote{font-size:22px;line-height:1.6;font-weight:600;letter-spacing:-.02em}
-  .story .quote span{color:var(--green)}
-  .story p+p{margin-top:14px}
-  .name-card{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px}
-  .name-card b{font-family:'Oswald';font-size:20px;font-weight:500;display:block;letter-spacing:.05em}
-  .name-card span{color:var(--sub)}
+  /* worry */
+  .worries{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:48px 0 0}
+  .worry{background:var(--lav-bg);border-radius:22px;padding:28px 26px;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.5;position:relative}
+  .worry:before{content:"“";font-size:56px;line-height:1;color:var(--lav);position:absolute;top:10px;right:22px;font-weight:900}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  .vs div{border-radius:22px;padding:32px 30px}
+  .vs .bad{border:1.5px dashed var(--lav-line);color:var(--sub)}
+  .vs .good{background:var(--night);color:#fff}
+  .vs b{display:block;font-size:22px;letter-spacing:-.03em;margin:8px 0 8px;color:inherit}
+  .vs .good b{color:var(--lav)}
+  .vs small{font-size:13px;font-weight:800;letter-spacing:.1em}
 
-  /* builds */
-  .builds{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--line)}
-  .build{padding:30px 26px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);position:relative}
-  .build .no{font-family:'Oswald';font-size:13px;color:var(--leaf);letter-spacing:.2em}
-  .build h3{font-size:19px;margin:12px 0 10px;letter-spacing:-.02em;line-height:1.4}
-  .build p{font-size:14.5px;color:var(--sub)}
-  .build .tools{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
-  .build .tools span{font-size:12px;border:1px solid var(--line);padding:2px 9px;border-radius:20px;color:var(--sub)}
-
-  /* for whom */
-  .whom{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--ink)}
-  .whom div{padding:26px 6px;border-bottom:1px solid var(--line);display:flex;gap:20px;align-items:baseline;font-size:18px;font-weight:600;letter-spacing:-.02em}
-  .whom div:nth-child(odd){padding-right:30px}
-  .whom div em{font-style:normal;font-family:'Oswald';font-weight:300;font-size:30px;color:var(--green);min-width:38px}
-
-  /* program */
-  .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:end}
-  .step{background:var(--paper);border:1px solid var(--line);padding:26px 22px;display:flex;flex-direction:column}
-  .step .lv{font-family:'Oswald';font-size:12.5px;letter-spacing:.25em;color:var(--sub)}
-  .step h3{font-size:21px;margin:10px 0 4px;letter-spacing:-.02em}
-  .step .type{font-size:13px;color:var(--green);font-weight:700}
-  .step p{font-size:14.5px;color:var(--sub);margin-top:12px;flex:1}
-  .step .state{margin-top:18px;font-size:12.5px;font-weight:700;padding-top:12px;border-top:1px solid var(--line)}
-  .s1{min-height:300px}.s2{min-height:340px;border-top:3px solid var(--leaf)}.s3{min-height:380px;border-top:3px solid var(--green);background:var(--ink);color:#fff}.s3 p,.s3 .lv{color:#c4cdc8}.s3 .type{color:#a8d1bb}.s3 .state{border-color:#3a4540}.s4{min-height:420px;border-top:3px solid var(--orange)}
-  .topics{margin-top:56px;display:grid;grid-template-columns:200px 1fr;gap:40px}
-  .topics h4{font-size:15px;padding-top:8px;border-top:2px solid var(--ink)}
-  .topics ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
-  .topics li{padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px;display:flex;gap:14px}
-  .topics li span{font-family:'Oswald';color:var(--leaf);min-width:24px}
+  /* about */
+  .about{background:var(--night);color:#fff;position:relative;overflow:hidden}
+  .about:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#3b2f86 0%,transparent 65%);left:-180px;bottom:-220px;opacity:.7}
+  .about .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+  .about .tag{color:var(--lav)}
+  .about .h2 span{color:var(--lav)}
+  .about p{color:#d0cbe8}
+  .about p+p{margin-top:14px}
+  .bignum{font-size:clamp(120px,15vw,190px);font-weight:900;letter-spacing:-.07em;line-height:.9;background:linear-gradient(180deg,#fff 0%,var(--lav) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .bignum small{font-size:20px;letter-spacing:-.02em;-webkit-text-fill-color:var(--lav);margin-left:6px}
+  .facts{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .facts div{background:var(--night2);border:1px solid var(--night3);border-radius:16px;padding:16px 18px;font-size:14.5px;color:#d0cbe8}
+  .facts b{display:block;color:#fff;font-size:16px}
+  .meaning{margin-top:28px;display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:#a9a3c9;border-top:1px solid var(--night3);padding-top:20px}
+  .meaning b{color:var(--lav);font-size:15px;margin-right:6px}
 
   /* principles */
-  .prin{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
-  .prin div{padding:28px 22px 30px 0;border-bottom:1px solid var(--line)}
-  .prin b{display:block;font-size:18px;margin-bottom:8px;letter-spacing:-.02em}
-  .prin span{font-size:14.5px;color:var(--sub)}
+  .prin{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+  .card{background:#fff;border:1px solid var(--lav-line);border-radius:24px;padding:34px 30px;transition:.25s}
+  .card:hover{border-color:var(--lav);box-shadow:0 18px 40px rgba(115,87,224,.12);transform:translateY(-3px)}
+  .card .no{width:46px;height:46px;border-radius:50%;background:var(--lav-bg);color:var(--violet);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .card h3{font-size:21px;letter-spacing:-.04em;margin:18px 0 10px;line-height:1.4}
+  .card p{color:var(--sub);font-size:15.5px}
+
+  /* process */
+  .process-sec{background:var(--lav-bg)}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:50px;position:relative}
+  .step{background:#fff;border-radius:22px;padding:26px 20px 28px;position:relative}
+  .step .n{font-size:13px;font-weight:900;color:var(--violet);letter-spacing:.1em}
+  .step h3{font-size:18px;letter-spacing:-.04em;margin:8px 0 8px}
+  .step p{font-size:14.3px;color:var(--sub)}
+  .step.first{background:var(--violet);color:#fff}
+  .step.first .n{color:var(--lav)}
+  .step.first p{color:#e4defb}
+
+  /* industries + samples */
+  .inds{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+  .inds span{background:var(--lav-bg);color:var(--violet-d);font-weight:800;padding:9px 18px;border-radius:999px;font-size:15px}
+  .samples{margin-top:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+  .slist{background:#fff;border:1px solid var(--lav-line);border-radius:24px;padding:12px 30px}
+  .slist h3{font-size:18px;letter-spacing:-.03em;padding:20px 0 12px;border-bottom:1px solid var(--lav-line)}
+  .slist a{display:flex;justify-content:space-between;align-items:center;gap:14px;text-decoration:none;padding:17px 0;border-bottom:1px solid var(--lav-line);font-weight:700;font-size:15.5px;letter-spacing:-.02em}
+  .slist a:last-child{border-bottom:0}
+  .slist a em{font-style:normal;font-size:12.5px;color:var(--violet);font-weight:800;display:block;margin-bottom:2px}
+  .slist a:after{content:"→";color:var(--violet);font-weight:900}
+  .slist a:hover{color:var(--violet)}
+  .law{background:var(--night);color:#fff;border-radius:24px;padding:34px 32px;display:flex;flex-direction:column;justify-content:space-between}
+  .law h3{font-size:22px;letter-spacing:-.04em;line-height:1.4;margin-bottom:12px}
+  .law h3 span{color:var(--lav)}
+  .law p{color:#cfc9ea;font-size:15px}
+  .law ul{list-style:none;margin-top:18px}
+  .law li{padding:8px 0 8px 26px;position:relative;font-size:15px;color:#e8e4f8}
+  .law li:before{content:"";position:absolute;left:0;top:15px;width:14px;height:8px;border-left:2.5px solid var(--lav);border-bottom:2.5px solid var(--lav);transform:rotate(-45deg)}
+
+  /* design plus */
+  .plus{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+  .plus .card{padding:38px 34px}
+  .plus .card h3{font-size:23px}
+  .plus .badge{display:inline-block;font-size:12.5px;font-weight:800;background:var(--lav-bg);color:var(--violet-d);padding:5px 12px;border-radius:999px}
+  .plus .card .pill{margin-top:24px;padding:12px 22px;font-size:15px}
+  .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;font-weight:800;font-size:14.5px}
+  .flow span{background:var(--lav-bg);padding:7px 14px;border-radius:12px}
+  .flow i{font-style:normal;color:var(--violet)}
+
+  /* ai band */
+  .aiband{background:linear-gradient(120deg,var(--night2),var(--night3));color:#fff;border-radius:28px;padding:44px 48px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;margin-top:70px}
+  .aiband .ic{width:76px;height:76px;border-radius:50%;background:rgba(189,173,242,.12);border:1px solid rgba(189,173,242,.3);display:flex;align-items:center;justify-content:center}
+  .aiband .ic svg{width:36px;height:36px;stroke:var(--lav);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .aiband h3{font-size:23px;letter-spacing:-.04em;line-height:1.45}
+  .aiband h3 span{color:var(--lav)}
+  .aiband p{color:#cfc9ea;margin-top:8px;font-size:15.5px}
 
   /* form */
-  .apply{background:var(--ink);color:#eef1ee;border-bottom:0}
-  .apply .sec-no{color:#a8d1bb;border-color:#fff}
-  .apply .sec-head p{color:#b9c3be}
-  form{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;max-width:880px;margin-left:240px}
+  .apply{background:var(--night);color:#fff;position:relative;overflow:hidden}
+  .apply:before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,#352a7c 0%,transparent 65%);right:-240px;top:-200px;opacity:.8}
+  .apply .wrap{position:relative;z-index:2}
+  .apply .tag{color:var(--lav)}
+  .apply .desc{color:#cfc9ea}
+  .formbox{background:#fff;color:var(--ink);border-radius:28px;padding:44px 46px;margin-top:44px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
   .field{display:flex;flex-direction:column;gap:8px}
   .field.full{grid-column:1/-1}
-  label.t{font-size:14px;font-weight:700;color:#fff}
-  label.t em{color:var(--orange);font-style:normal;margin-left:3px}
-  input[type=text],input[type=tel],input[type=email],select,textarea{background:transparent;border:0;border-bottom:1px solid #5b6762;color:#fff;font-size:16px;padding:10px 2px;font-family:inherit;outline:none;border-radius:0}
-  select option{color:#1c2320}
-  input:focus,select:focus,textarea:focus{border-color:#a8d1bb}
-  textarea{min-height:90px;resize:vertical;border:1px solid #5b6762;padding:12px}
+  label.t{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  label.t em{color:var(--violet);font-style:normal;margin-left:3px}
+  label.t small{font-weight:500;color:var(--sub);margin-left:6px}
+  input[type=text],input[type=tel],input[type=email],input[type=url],textarea{border:1.5px solid var(--lav-line);border-radius:14px;padding:13px 16px;font-size:15.5px;font-family:inherit;outline:none;transition:.15s;background:#fbfaff;color:var(--ink)}
+  input:focus,textarea:focus{border-color:var(--violet);background:#fff}
+  textarea{min-height:110px;resize:vertical}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chips label{cursor:pointer}
+  .chips label{cursor:pointer;position:relative}
   .chips input{position:absolute;opacity:0;pointer-events:none}
-  .chips span{display:inline-block;border:1px solid #5b6762;padding:7px 14px;border-radius:30px;font-size:14px;color:#d4dbd7;transition:.15s}
-  .chips input:checked+span{background:#a8d1bb;border-color:#a8d1bb;color:var(--ink);font-weight:700}
-  .agree{font-size:13.5px;color:#b9c3be;display:flex;gap:10px;align-items:flex-start}
-  .agree input{margin-top:5px;accent-color:#a8d1bb;width:16px;height:16px}
+  .chips span{display:inline-block;border:1.5px solid var(--lav-line);padding:8px 16px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--sub);transition:.15s;background:#fff}
+  .chips input:checked+span{background:var(--violet);border-color:var(--violet);color:#fff}
+  .chips input:focus-visible+span{outline:2px solid var(--lav)}
+  .agree{font-size:14px;color:var(--sub);display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+  .agree input{margin-top:3px;accent-color:var(--violet);width:18px;height:18px;flex:none}
   .agree details{margin-top:4px}
-  .agree summary{cursor:pointer;color:#8fa098;font-size:12.5px}
-  .submit-row{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}
-  .apply .btn-dark{background:#fff;color:var(--ink);border-color:#fff}
-  .apply .btn-dark:hover{background:#a8d1bb;border-color:#a8d1bb}
-  .apply .btn-dark[disabled]{opacity:.5;cursor:wait}
-  #msg{font-size:14.5px}
-  #msg.ok{color:#a8d1bb}
-  #msg.err{color:#ffb08a}
-  .hp{position:absolute;left:-9999px}
-  .done{display:none;max-width:880px;margin-left:240px;border:1px solid #a8d1bb;padding:40px}
-  .done h3{font-size:26px;margin-bottom:10px;color:#fff}
-
-  /* other */
-  .other{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .other a{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);padding:30px 28px;transition:.2s}
-  .other a:hover{border-color:var(--ink)}
-  .other b{font-size:20px;display:block;margin:6px 0 8px;letter-spacing:-.02em}
-  .other span{font-size:14.5px;color:var(--sub)}
-  .other .lv{font-family:'Oswald';font-size:12.5px;letter-spacing:.25em;color:var(--green)}
+  .agree summary{cursor:pointer;font-size:13px;color:var(--violet)}
+  .agree details div{font-size:13px;background:var(--lav-bg);padding:12px 14px;border-radius:12px;margin-top:6px}
+  .submit-row{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+  .submit-row .note{font-size:13.5px;color:var(--sub)}
+  #msg{font-size:14.5px;font-weight:700;color:#c6402b;grid-column:1/-1}
+  .pill[disabled]{opacity:.6;cursor:wait}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .done{display:none;text-align:center;padding:30px 10px}
+  .done .ok{width:74px;height:74px;border-radius:50%;background:var(--lav-bg);margin:0 auto 18px;display:flex;align-items:center;justify-content:center}
+  .done .ok svg{width:36px;height:36px;stroke:var(--violet);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .done h3{font-size:26px;letter-spacing:-.04em;margin-bottom:10px}
+  .done p{color:var(--sub)}
+  .done .pill{margin-top:22px}
 
   /* faq */
-  .faq details{border-bottom:1px solid var(--line);padding:22px 0}
-  .faq details:first-child{border-top:1px solid var(--ink)}
-  .faq summary{cursor:pointer;font-size:18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:20px;letter-spacing:-.02em}
-  .faq summary::after{content:"+";font-family:'Oswald';font-weight:300;font-size:26px;line-height:1;color:var(--green)}
+  .faq{max-width:820px;margin:44px auto 0}
+  .faq details{border-bottom:1px solid var(--lav-line);padding:22px 4px}
+  .faq summary{cursor:pointer;font-size:18px;font-weight:800;letter-spacing:-.03em;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary b{color:var(--violet);margin-right:10px}
+  .faq summary::after{content:"+";width:30px;height:30px;border-radius:50%;background:var(--lav-bg);color:var(--violet);display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
   .faq details[open] summary::after{content:"−"}
-  .faq details p{margin-top:12px;color:var(--sub);max-width:760px}
+  .faq details p{margin-top:12px;color:var(--sub);padding-left:28px}
 
-  footer{padding:70px 0 50px;background:var(--bg)}
-  .foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:30px}
-  .motto{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.25}
-  .motto span{color:var(--green)}
-  .sns{display:flex;gap:10px;flex-wrap:wrap}
-  .sns a{text-decoration:none;font-size:14px;border:1px solid var(--line);padding:8px 16px;border-radius:30px;background:var(--paper)}
-  .sns a:hover{border-color:var(--ink)}
-  .copy{margin-top:22px;font-size:12.5px;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer{background:var(--night);color:#a9a3c9;padding:70px 0 44px}
+  .ftop{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end;padding-bottom:34px;border-bottom:1px solid var(--night3)}
+  .ftop h3{color:#fff;font-size:clamp(26px,3.2vw,36px);font-weight:900;letter-spacing:-.05em;line-height:1.3}
+  .ftop h3 span{color:var(--lav)}
+  .fbtn{display:flex;gap:10px;flex-wrap:wrap}
+  .fbtn .pill{padding:12px 20px;font-size:14.5px}
+  .fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:24px;font-size:13px}
+  .fbot a{text-decoration:none;margin-right:14px}
+  .fbot a:hover{color:#fff}
 
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
   .reveal.on{opacity:1;transform:none}
 
-  @media(max-width:900px){
-    .menu a:not(.btn){display:none}
-    .hero-grid{grid-template-columns:1fr}
-    .big25{text-align:left;font-size:130px}
-    .big25 i{left:0;right:auto}
-    .strip{grid-template-columns:1fr 1fr}
-    .strip div:nth-child(2){border-right:0}
-    .strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-    .sec-head,.story,.topics{grid-template-columns:1fr;gap:18px}
-    .builds{grid-template-columns:1fr}
-    .whom{grid-template-columns:1fr}
-    .ladder{grid-template-columns:1fr 1fr}
-    .step{min-height:0!important}
-    .topics ul{grid-template-columns:1fr}
-    .prin{grid-template-columns:1fr 1fr}
-    form,.done{margin-left:0;grid-template-columns:1fr}
-    .other{grid-template-columns:1fr}
-    section{padding:72px 0}
+  @media(max-width:960px){
+    .menu a:not(.pill){display:none}
+    .rings{width:300px;height:300px;right:-80px;top:120px;transform:none;opacity:.55}
+    .rings span:nth-child(2){inset:50px}.rings span:nth-child(3){inset:100px}
+    .rings svg{width:100px}
+    .qgrid{grid-template-columns:repeat(3,1fr);row-gap:28px}
+    .worries,.prin{grid-template-columns:1fr}
+    .vs,.samples,.plus{grid-template-columns:1fr}
+    .about .wrap{grid-template-columns:1fr;gap:30px}
+    .steps{grid-template-columns:1fr 1fr}
+    .aiband{grid-template-columns:1fr;padding:34px 28px}
+    form{grid-template-columns:1fr}
+    .formbox{padding:30px 22px}
+    section{padding:84px 0}
   }
-  @media(max-width:520px){.ladder,.prin{grid-template-columns:1fr}.wrap{padding:0 20px}.logo span{display:none}}
+  @media(max-width:520px){
+    .wrap{padding:0 20px}
+    .hero{padding:120px 0 84px}
+    .qitem .c{width:82px;height:82px}.qitem svg{width:32px;height:32px}.qitem{font-size:14px}
+    .steps{grid-template-columns:1fr}
+    .hero .pill{width:100%}
+    .brand small{display:none}
+  }
 </style>
 </head>
 <body>
 
-<nav>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="ll" viewBox="0 0 120 100">
+    <path d="M6 4h20v68h22v20H6z" fill="#8e80d6"/>
+    <path d="M56 4h20v68h22v20H56z" fill="currentColor"/>
+    <circle cx="106" cy="88" r="9" fill="#8e80d6"/>
+  </symbol>
+</svg>
+
+<nav id="nav">
   <div class="wrap">
-    <a href="#top" class="logo"><b>LARENE LIVRE</b><span>라린리브레</span></a>
+    <a href="#top" class="brand"><svg width="34" height="28" style="color:#e4e0f4"><use href="#ll"/></svg><b>라린리브레</b><small>Larene Livre</small></a>
     <div class="menu">
       <a href="#about">소개</a>
-      <a href="#build">만든 것</a>
-      <a href="#program">AI 강의</a>
+      <a href="#service">서비스</a>
+      <a href="#process">작업 과정</a>
+      <a href="#samples">작성 예시</a>
       <a href="#faq">FAQ</a>
-      <a href="#apply" class="btn btn-dark">강의 대기 신청</a>
+      <a href="#apply" class="pill violet">무료 진단 신청</a>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="kicker">AI Builder · Editorial Designer</div>
-      <h1>혼자 일하는 사장님의<br>블로그와 인스타를,<br><em>AI로</em> <span class="thin">오래 남게.</span></h1>
-      <p class="sub">25년 동안 책을 만들던 편집디자이너가 AI로 일하는 법을 처음부터 다시 배웠습니다. 직접 만들어 보고, 실제로 일에 써 본 것만 알려드려요.</p>
-      <div class="cta">
-        <a href="#apply" class="btn btn-dark">AI 강의 대기 신청 →</a>
-        <a href="#build" class="btn btn-line">AI로 만든 것 보기</a>
-      </div>
+  <div class="rings" aria-hidden="true"><span></span><span></span><span></span><svg viewBox="0 0 120 100" style="color:#d9d5ea"><use href="#ll"/></svg></div>
+  <div class="wrap">
+    <div class="eyebrow"><i></i>25년차 편집디자이너가 직접 쓰는 블로그대행</div>
+    <h1>글을 쓰기 전에,<br><span>브랜드의 방향부터.</span></h1>
+    <p class="lead">원장님의 이야기가 검색 결과 안에서 살아있는 글이 되도록. 분석과 설계부터 시작하는 1인 브랜드 블로그대행, 라린리브레입니다.</p>
+    <div class="cta">
+      <a href="#apply" class="pill violet">블로그 무료 진단 신청 →</a>
+      <a href="https://open.kakao.com/o/sNfpIl3g" target="_blank" rel="noopener" class="pill kakao">💬 오픈채팅 문의</a>
     </div>
-    <div class="big25 reveal"><i>YEARS OF</i>25<small>EDITORIAL DESIGN → AI</small></div>
+    <div class="sns">
+      <a href="https://blog.naver.com/serepia2402" target="_blank" rel="noopener">네이버 블로그</a>
+      <a href="https://www.instagram.com/larene.livre/" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://www.threads.com/@larene.livre" target="_blank" rel="noopener">스레드</a>
+    </div>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="strip">
-    <div><b class="en">25 YRS</b><span>편집디자인 · 경제주간지 디자인팀장</span></div>
-    <div><b class="en">150K+</b><span>최근 30일 스레드 조회수</span></div>
-    <div><b class="en">3 BLOGS</b><span>직접 운영 중인 네이버 블로그</span></div>
-    <div><b class="en">NO CODE</b><span>개발자가 아닌 사람의 AI 활용법</span></div>
+<div class="quick">
+  <div class="wrap">
+    <h2>라린리브레 둘러보기<i></i></h2>
+    <div class="qgrid">
+      <a class="qitem" href="#about"><div class="c"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>라린리브레 소개</a>
+      <a class="qitem" href="#service"><div class="c"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4"/></svg></div>서비스 안내</a>
+      <a class="qitem" href="#process"><div class="c"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="17" r="3"/></svg></div>작업 과정</a>
+      <a class="qitem" href="#samples"><div class="c"><svg viewBox="0 0 24 24"><path d="M3 5h7a3 3 0 0 1 2 1 3 3 0 0 1 2-1h7v14h-7a3 3 0 0 0-2 1 3 3 0 0 0-2-1H3z"/><path d="M12 6v14"/></svg></div>작성 예시</a>
+      <a class="qitem" href="#apply"><div class="c"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M8 10.5l2 2 3.5-3.5"/></svg></div>무료 진단 신청</a>
+      <a class="qitem" href="#design"><div class="c"><svg viewBox="0 0 24 24"><path d="M12 3 5 13l7 8 7-8z"/><circle cx="12" cy="12" r="2"/></svg></div>디자인 협업</a>
+    </div>
   </div>
 </div>
 
-<section id="about">
-  <div class="wrap story">
-    <div class="sec-no">01 · ABOUT</div>
-    <div>
-      <p class="quote">처음 디자인 회사에서 매킨토시를 만났을 때처럼, 요즘 AI가 <span>신세계</span>예요. 그런데 도구는 금방 익숙해지고, 결국 남는 건 <span>“무엇을, 어떻게, 왜”</span>라는 걸 알게 됐어요.</p>
-      <div class="name-card">
-        <div><b>LARENE</b><span>월계관. 시간이 지나도 푸른, 오래 남는 것</span></div>
-        <div><b>LIVRE</b><span>책, 그리고 ‘자유로운’. 잘 쓴 글이 일을 자유롭게 한다는 믿음</span></div>
-      </div>
-    </div>
-    <div>
-      <p>저는 25년 동안 책과 잡지를 만들었습니다. 매주 마감에 맞춰 지면을 짜면서 배운 건 하나였어요. <b>잘 읽히는 글에는 구조가 있다</b>는 것.</p>
-      <p>지금은 1인 사업자로 블로그 대행을 하면서, 반복되는 일을 AI에게 맡기는 법을 매일 실험하고 있어요. 블로그 글 초안, 이미지, 인스타 자동 DM, 상담 신청서, 노션 자료 정리까지. 잘 된 것도, 안 된 것도 스레드에 그대로 기록합니다.</p>
-      <p>AI가 초안은 빠르게 써줘도, 마지막 손질은 사람이 해야 내 말투가 됩니다. 그래서 저는 <b>“AI로 빠르게”보다 “AI로 오래 남게”</b>를 가르쳐요.</p>
-    </div>
-  </div>
-</section>
-
-<section id="build">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">02 · BUILD LOG</div>
-      <div>
-        <h2>개발을 몰라도,<br>AI로 이런 걸 직접 만들었어요</h2>
-        <p>모두 제 일과 클라이언트 일에 실제로 쓰고 있는 것들입니다. 강의에서는 이걸 만드는 순서를 그대로 보여드려요.</p>
-      </div>
-    </div>
-    <div class="builds">
-      <div class="build reveal"><div class="no">BUILD 01</div><h3>인스타 댓글 → 자료 자동 DM</h3><p>릴스에 키워드 댓글이 달리면 공개 답글과 노션 가이드 링크가 DM으로 자동 발송돼요. 컨설팅 클라이언트의 리드 수집 구조로 운영 중입니다.</p><div class="tools"><span>Instagram</span><span>DM 자동화</span><span>Notion</span></div></div>
-      <div class="build reveal"><div class="no">BUILD 02</div><h3>노션 무료 가이드 (리드 마그넷)</h3><p>문서 한 장을 표·단계 카드가 있는 공개 노션 가이드로 바꿔요. 댓글 이벤트, 블로그 CTA에 그대로 연결됩니다.</p><div class="tools"><span>Notion</span><span>AI 요약</span><span>편집 구조</span></div></div>
-      <div class="build reveal"><div class="no">BUILD 03</div><h3>상담 신청서 + DM 자동 안내</h3><p>DM으로 문의가 오면 상담 신청서 링크가 먼저 도착하도록 연결했어요. 응대 시간을 줄이고 문의 내용은 표로 쌓입니다.</p><div class="tools"><span>Google Forms</span><span>자동 응답</span></div></div>
-      <div class="build reveal"><div class="no">BUILD 04</div><h3>홈페이지형 블로그 세팅</h3><p>업종에 맞춘 카테고리 설계, 홈페이지형 스킨, 상단 SNS 아이콘 연결까지. 블로그를 ‘명함’이 아니라 ‘상담 창구’로 만듭니다.</p><div class="tools"><span>Naver Blog</span><span>스킨 디자인</span></div></div>
-      <div class="build reveal"><div class="no">BUILD 05</div><h3>AI로 만드는 블로그 사진</h3><p>스톡 사진 대신, 집에서 찍은 것 같은 자연스러운 사진을 AI로 만들어 글에 씁니다. 얼굴 없는 컷, 브랜드 컬러 인포그래픽까지.</p><div class="tools"><span>Gemini</span><span>이미지 생성</span></div></div>
-      <div class="build reveal"><div class="no">BUILD 06</div><h3>AI 에이전트로 자료·글 정리</h3><p>흩어진 강의 자료와 기록을 AI 에이전트에게 맡겨 노션 허브로 정리하고, 블로그 초안은 내 말투로 다듬는 흐름을 만들었어요.</p><div class="tools"><span>Claude</span><span>ChatGPT</span><span>AI 에이전트</span></div></div>
-    </div>
-  </div>
-</section>
-
 <section>
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">03 · FOR YOU</div>
-      <div><h2>이런 분과 함께하고 싶어요</h2></div>
+    <div class="center">
+      <div class="tag">Before you choose</div>
+      <h2 class="h2">블로그 대행, 이런 고민<br>하고 계시죠?</h2>
     </div>
-    <div class="whom">
-      <div class="reveal"><em>01</em>AI를 써보긴 했는데, 내 일에 어떻게 붙일지 모르겠는 분</div>
-      <div class="reveal"><em>02</em>블로그·인스타를 혼자 붙잡고 매일 시간을 쓰는 사장님</div>
-      <div class="reveal"><em>03</em>“클로드로 다 자동화한다는데 나만 못 따라가나?” 싶은 분</div>
-      <div class="reveal"><em>04</em>개발은 몰라도, 문의가 들어오는 구조를 직접 만들고 싶은 분</div>
-      <div class="reveal"><em>05</em>AI 글 말고 ‘내 말투’로 읽히는 콘텐츠를 원하는 분</div>
-      <div class="reveal"><em>06</em>프리랜서·1인 사업자로 일과 알리는 일을 같이 해야 하는 분</div>
+    <div class="worries">
+      <div class="worry reveal">우리 업종을 제대로<br>아는 곳인지 모르겠어요.</div>
+      <div class="worry reveal">맡겼다가 엉뚱한 글만<br>나오면 어쩌죠.</div>
+      <div class="worry reveal">가격이 다 다른데<br>뭘 기준으로 골라야 할지…</div>
+    </div>
+    <div class="vs">
+      <div class="bad reveal"><small>X · 채우는 글</small><b>발행 횟수를 맞추기 위한 글</b>키워드는 들어가 있지만 읽는 사람을 움직이지 못합니다. 글은 올라오는데 문의가 없는 이유입니다.</div>
+      <div class="good reveal"><small>O · 일하는 글</small><b>검색되고, 읽히고, 문의로 이어지는 글</b>검색에 잡히고, 클릭을 만들고, 읽고 나서 문의하고 싶게 만드는 글. 한 편이 몇 달을 일합니다.</div>
     </div>
   </div>
 </section>
 
-<section id="program">
+<section class="about" id="about">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">04 · PROGRAM</div>
-      <div>
-        <h2>AI 강의는 이렇게 준비하고 있어요</h2>
-        <p>무료 자료부터 1:1 세팅까지, 필요한 만큼만 함께해요. 일정과 금액은 대기 신청해주신 분께 가장 먼저 안내드립니다.</p>
+    <div class="reveal">
+      <div class="bignum">25<small>년</small></div>
+      <div class="facts">
+        <div><b>편집디자인 25년</b>책·잡지·가이드북</div>
+        <div><b>주간경제지 디자인팀장</b>기사 기획 단계부터 함께</div>
+        <div><b>1인 대행</b>상담한 대표가 직접 작성</div>
+        <div><b>블로그 + 인쇄물</b>온·오프라인 같은 톤으로</div>
       </div>
     </div>
-    <div class="ladder">
-      <div class="step s1 reveal"><div class="lv">STEP 01</div><h3>무료 가이드</h3><div class="type">노션 · 체크리스트</div><p>1인 사업자가 AI에게 먼저 맡길 일, 바로 쓰는 명령어 모음. 스레드·인스타 댓글로 받아가세요.</p><div class="state">준비 중</div></div>
-      <div class="step s2 reveal"><div class="lv">STEP 02</div><h3>원데이 특강</h3><div class="type">줌 라이브 · 90분 내외</div><p>AI로 블로그 글 한 편을 ‘내 말투’로 완성하는 과정을 처음부터 끝까지 같이 해요.</p><div class="state">대기 신청 받는 중</div></div>
-      <div class="step s3 reveal"><div class="lv">STEP 03</div><h3>소수 기수 과정</h3><div class="type">3~4주 · 과제 + 피드백</div><p>블로그·인스타·자료 정리·문의 응대를 AI로 굴리는 나만의 시스템을 직접 세팅합니다. 소수로만 진행해요.</p><div class="state">대기 신청 받는 중</div></div>
-      <div class="step s4 reveal"><div class="lv">STEP 04</div><h3>1:1 세팅 · 대행</h3><div class="type">맞춤 컨설팅</div><p>시간이 없다면 함께 세팅해드리거나, 블로그 운영을 맡겨주셔도 돼요. 25년 편집 감각으로 끝까지 책임집니다.</p><div class="state">상담 후 진행</div></div>
-    </div>
-
-    <div class="topics">
-      <h4>강의에서 다루는 것</h4>
-      <ul>
-        <li><span class="en">01</span>챗GPT · 클로드 · 제미나이, 일에 맞게 고르는 법</li>
-        <li><span class="en">02</span>내 말투를 학습시키는 프롬프트 만들기</li>
-        <li><span class="en">03</span>편집디자이너의 ‘읽히는 글’ 구조</li>
-        <li><span class="en">04</span>AI 초안 → 내 글로 다듬는 순서</li>
-        <li><span class="en">05</span>블로그·인스타용 AI 이미지 만들기</li>
-        <li><span class="en">06</span>댓글 → DM 자동 발송과 무료 가이드 연결</li>
-        <li><span class="en">07</span>노션으로 자료·고객 정보 허브 만들기</li>
-        <li><span class="en">08</span>문의가 들어오는 신청서·CTA 설계</li>
-      </ul>
+    <div class="reveal">
+      <div class="tag">About Larene Livre</div>
+      <h2 class="h2">글은 쓰는 게 아니라<br><span>설계하는 겁니다.</span></h2>
+      <p>주간경제지 디자인팀장으로 일하며 기자들과 기획 단계부터 함께 앉아 작업했습니다. 그때 몸으로 익힌 건, 좋은 디자인은 예쁜 게 아니라는 것. 읽는 사람이 어디서 멈추고, 어디서 다음 줄로 넘어가는지 시선의 흐름을 먼저 설계해야 끝까지 읽힌다는 것이었습니다.</p>
+      <p>블로그 글에도 그 감각을 그대로 씁니다. 소제목 구조를 바꾸고, 핵심 답변을 앞으로 당기고, 독자의 물음에 먼저 답하는 순서로. 글쓰기 실력보다 설계 감각이 먼저입니다.</p>
+      <div class="meaning"><span><b>Larene</b>월계관. 시간이 지나도 푸른, 오래 남는 것</span><span><b>Livre</b>책, 그리고 ‘자유로운’</span></div>
     </div>
   </div>
 </section>
 
-<section>
+<section id="service">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">05 · PRINCIPLES</div>
-      <div><h2>이렇게 가르칩니다</h2></div>
+    <div class="center">
+      <div class="tag">Our Principles</div>
+      <h2 class="h2">라린리브레가 블로그대행에서<br>지키는 <span>3가지 원칙</span></h2>
+      <p class="desc">디자인을 하면서, 그리고 직접 사업을 운영하면서 대행을 할 때 반드시 지키기로 한 것들입니다.</p>
     </div>
     <div class="prin">
-      <div class="reveal"><b>직접 해본 것만</b><span>제 일에 써보지 않은 도구와 방법은 가르치지 않아요.</span></div>
-      <div class="reveal"><b>과장하지 않기</b><span>“10분이면 끝” 대신 실제 걸린 시간과 안 된 것까지 보여드려요.</span></div>
-      <div class="reveal"><b>마지막 손질은 사람</b><span>AI는 초안까지. 읽히는 글은 내 말투로 완성해요.</span></div>
-      <div class="reveal"><b>천천히, 오래</b><span>한 번 배우고 끝이 아니라, 계속 쓰는 습관이 되도록.</span></div>
+      <div class="card reveal"><div class="no">01</div><h3>고객의 언어로 먼저,<br>목적은 하나만</h3><p>대표님이 하고 싶은 말이 아니라 고객이 검색하는 언어로 시작합니다. 유입·신뢰·전환 중 글 한 편에 목적 하나만 담습니다.</p></div>
+      <div class="card reveal"><div class="no">02</div><h3>한 달 반짝보다<br>6개월 뒤를 씁니다</h3><p>트렌드 키워드보다 업종의 본질적인 질문에 답하는 글이 자산이 됩니다. 전략적으로 쌓인 글은 6개월, 1년 뒤에 힘을 발휘합니다.</p></div>
+      <div class="card reveal"><div class="no">03</div><h3>처음 상담한 사람이<br>끝까지 씁니다</h3><p>중간에 다른 사람 손을 거치지 않습니다. 한 브랜드를 오래, 깊게 보기 위해 한 번에 맡는 업체 수를 제한합니다.</p></div>
+    </div>
+
+    <div class="aiband reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 16h5M2 12h3M19 12h3"/></svg></div>
+      <div>
+        <h3>반복 작업은 AI로 줄이고,<br><span>아낀 시간은 원장님 이야기를 듣는 데 씁니다.</span></h3>
+        <p>자료 정리와 반복되는 일은 AI 도구로 효율을 높이지만, 어떤 이야기를 고르고 어떤 말투로 쓸지는 대표가 직접 정하고 씁니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process-sec" id="process">
+  <div class="wrap">
+    <div class="center">
+      <div class="tag">How we work</div>
+      <h2 class="h2">글을 쓰기 전에,<br><span>먼저 분석하고 설계합니다</span></h2>
+      <p class="desc">기자는 취재 없이 기사를 쓰지 않습니다. 라린리브레는 매달 발행 전, 분석과 설계를 먼저 진행합니다.</p>
+    </div>
+    <div class="steps">
+      <div class="step first reveal"><div class="n">STEP 01</div><h3>블로그 무료 진단</h3><p>지금 블로그의 최근 글을 직접 살펴보고 개선점을 정리해 보내드립니다.</p></div>
+      <div class="step reveal"><div class="n">STEP 02</div><h3>상담 · 업종 분석</h3><p>진료·운영 철학, 주로 찾아오는 고객, 경쟁 업체와의 차이를 먼저 파악합니다.</p></div>
+      <div class="step reveal"><div class="n">STEP 03</div><h3>키워드 · 글 설계</h3><p>누가 어떤 단계에서 검색하는지, 정보인지 확신인지, 읽고 나서 무엇을 할지 정합니다.</p></div>
+      <div class="step reveal"><div class="n">STEP 04</div><h3>초안 공유 · 수정</h3><p>발행 전 초안을 공유드리고, 수정 의견을 반영해 원장님 말투로 다듬습니다.</p></div>
+      <div class="step reveal"><div class="n">STEP 05</div><h3>발행 · 꾸준한 축적</h3><p>업종 시즌보다 두 달 먼저 쓰고, 글이 자산으로 쌓이도록 방향을 점검합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="samples">
+  <div class="wrap">
+    <div class="tag">Industries &amp; Samples</div>
+    <h2 class="h2">업종의 문법을 아는 글</h2>
+    <p class="desc">한의원·병원·학원·세무 업종을 중심으로 브랜드 블로그를 만들고 있습니다. 업종마다 다른 표현 기준과 고객의 질문을 먼저 공부하고 씁니다.</p>
+    <div class="inds"><span>한의원</span><span>병원 · 의원</span><span>치과</span><span>학원</span><span>세무 · 법무 등 전문직</span></div>
+    <div class="samples">
+      <div class="slist reveal">
+        <h3>라린리브레가 쓴 글, 먼저 읽어보세요</h3>
+        <a href="https://blog.naver.com/serepia2402/224241016896" target="_blank" rel="noopener"><div><em>한의원</em>한의원 교통사고 후유증 치료, 사고 후 72시간이 결정</div></a>
+        <a href="https://blog.naver.com/serepia2402/224433475745" target="_blank" rel="noopener"><div><em>병원</em>병원 블로그 마케팅, 왜 두 달 먼저 써야 할까</div></a>
+        <a href="https://blog.naver.com/serepia2402/224459502362" target="_blank" rel="noopener"><div><em>학원</em>내신 5등급제 환산, 2등급이면 9등급제로 어느 정도일까</div></a>
+        <a href="https://blog.naver.com/serepia2402/224348941476" target="_blank" rel="noopener"><div><em>칼럼</em>블로그 글 40편, 문의가 없는 진짜 이유는 따로 있습니다</div></a>
+        <a href="https://blog.naver.com/serepia2402/224256960697" target="_blank" rel="noopener"><div><em>칼럼</em>블로그 관리 대행 업체 비용, 맡기기 전에 알아야 할 5가지</div></a>
+      </div>
+      <div class="law reveal">
+        <div>
+          <h3>원장님 이름으로 남는 글이니까,<br><span>표현 기준부터 지킵니다.</span></h3>
+          <p>의료 광고는 치료 효과를 단정하는 표현에 주의해야 합니다. 검색에 잡히면서도 신뢰가 쌓이는 글, 두 가지를 동시에 설계합니다.</p>
+          <ul>
+            <li>‘완치’, ‘100% 효과’ 같은 단정 표현 지양</li>
+            <li>업종별 표현 기준 확인 후 작성</li>
+            <li>공식 자료 기반의 정보 전달</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--lav-bg)" id="design">
+  <div class="wrap">
+    <div class="center">
+      <div class="tag">Editorial Design Plus</div>
+      <h2 class="h2">블로그에서 시작된 신뢰를,<br><span>인쇄물까지 같은 톤으로</span></h2>
+      <p class="desc">검색으로 처음 만난 고객이 문을 열고 들어왔을 때, 명함과 안내문에서도 같은 느낌이 이어진다면 신뢰는 한 번 더 확인됩니다.</p>
+    </div>
+    <div class="plus">
+      <div class="card reveal">
+        <span class="badge">블로그대행 + 디자인</span>
+        <h3>명함 · 배너 · 안내문</h3>
+        <p style="color:var(--sub)">블로그와 같은 브랜드 톤으로 제작하기 때문에 별도 브리핑 없이 바로 진행할 수 있어요. Deluxe 플랜부터 함께 맡기실 수 있습니다.</p>
+        <div class="flow"><span>블로그</span><i>→</i><span>명함</span><i>→</i><span>배너·안내문</span></div>
+      </div>
+      <div class="card reveal">
+        <span class="badge">편집디자인 협업</span>
+        <h3>책 · 가이드북 · 브로슈어</h3>
+        <p style="color:var(--sub)">25년 동안 책과 잡지, 가이드북을 만들어 온 편집디자인 경험으로 함께할 디자인 프로젝트를 진행합니다.</p>
+        <a href="https://open.kakao.com/o/sNfpIl3g" target="_blank" rel="noopener" class="pill kakao">💬 디자인 협업 문의</a>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="apply" id="apply">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">06 · APPLY</div>
-      <div>
-        <h2>AI 강의 대기 신청 · 문의</h2>
-        <p>남겨주신 내용을 보고 강의 일정이 열리면 가장 먼저 연락드려요. 신청은 결제가 아니며, 부담 없이 남겨주세요.</p>
-      </div>
+    <div class="center">
+      <div class="tag">Free Blog Check</div>
+      <h2 class="h2">블로그 무료 진단 신청</h2>
+      <p class="desc">블로그 주소를 남겨주시면 최근 글을 직접 살펴보고, 개선점을 정리해 남겨주신 연락처로 보내드립니다. 진단은 무료이며, 상담 후 대행 계약을 강요하지 않습니다.</p>
     </div>
 
-    <form id="applyForm" novalidate>
-      <div class="field"><label class="t" for="name">성함<em>*</em></label><input type="text" id="name" name="name" maxlength="50" autocomplete="name" required></div>
-      <div class="field"><label class="t" for="phone">연락처<em>*</em></label><input type="tel" id="phone" name="phone" maxlength="20" placeholder="010-0000-0000" autocomplete="tel" required></div>
-      <div class="field"><label class="t" for="email">이메일 (선택)</label><input type="email" id="email" name="email" maxlength="100" autocomplete="email"></div>
-      <div class="field"><label class="t" for="job">하시는 일</label>
-        <select id="job" name="job">
-          <option value="">선택해주세요</option>
-          <option>1인 사업자 · 자영업</option><option>프리랜서</option><option>병원 · 학원 · 전문직 원장님</option><option>직장인</option><option>블로거 · 크리에이터</option><option>기타</option>
-        </select>
-      </div>
-      <div class="field full"><label class="t">지금 AI 사용 수준</label>
-        <div class="chips">
-          <label><input type="radio" name="ai_level" value="거의 안 써봤어요"><span>거의 안 써봤어요</span></label>
-          <label><input type="radio" name="ai_level" value="챗GPT 정도 써요"><span>챗GPT 정도 써요</span></label>
-          <label><input type="radio" name="ai_level" value="여러 도구를 일에 써요"><span>여러 도구를 일에 써요</span></label>
-          <label><input type="radio" name="ai_level" value="자동화까지 해봤어요"><span>자동화까지 해봤어요</span></label>
+    <div class="formbox">
+      <form id="f" novalidate>
+        <div class="field"><label class="t" for="company">업체명<em>*</em></label><input type="text" id="company" name="company" maxlength="80" placeholder="병원, 한의원, 학원 이름"></div>
+        <div class="field"><label class="t" for="name">성함과 직책<em>*</em></label><input type="text" id="name" name="name" maxlength="50" placeholder="예) 홍길동 원장" autocomplete="name"></div>
+        <div class="field"><label class="t" for="phone">연락처<em>*</em><small>진단 결과를 보내드릴 번호</small></label><input type="tel" id="phone" name="phone" maxlength="20" placeholder="010-0000-0000" autocomplete="tel"></div>
+        <div class="field"><label class="t" for="email">이메일<small>선택</small></label><input type="email" id="email" name="email" maxlength="100" autocomplete="email"></div>
+        <div class="field full"><label class="t" for="blog_url">진단받을 블로그 주소<em>*</em></label><input type="text" id="blog_url" name="blog_url" maxlength="300" placeholder="예) blog.naver.com/아이디 · 인스타그램이나 홈페이지가 있다면 함께 적어주세요"></div>
+        <div class="field full"><label class="t">업종<em>*</em></label>
+          <div class="chips">
+            <label><input type="radio" name="industry" value="병원·의원"><span>병원·의원</span></label>
+            <label><input type="radio" name="industry" value="한의원"><span>한의원</span></label>
+            <label><input type="radio" name="industry" value="치과"><span>치과</span></label>
+            <label><input type="radio" name="industry" value="학원"><span>학원</span></label>
+            <label><input type="radio" name="industry" value="세무·법무 등 전문직"><span>세무·법무 등 전문직</span></label>
+            <label><input type="radio" name="industry" value="기타"><span>기타</span></label>
+          </div>
         </div>
-      </div>
-      <div class="field full"><label class="t">AI로 가장 해결하고 싶은 일 (복수 선택)</label>
-        <div class="chips">
-          <label><input type="checkbox" name="goals" value="블로그 글쓰기"><span>블로그 글쓰기</span></label>
-          <label><input type="checkbox" name="goals" value="인스타·릴스 콘텐츠"><span>인스타·릴스 콘텐츠</span></label>
-          <label><input type="checkbox" name="goals" value="스레드 글"><span>스레드 글</span></label>
-          <label><input type="checkbox" name="goals" value="이미지·디자인"><span>이미지·디자인</span></label>
-          <label><input type="checkbox" name="goals" value="DM·문의 자동 응대"><span>DM·문의 자동 응대</span></label>
-          <label><input type="checkbox" name="goals" value="자료·노션 정리"><span>자료·노션 정리</span></label>
-          <label><input type="checkbox" name="goals" value="기타"><span>기타</span></label>
+        <div class="field full"><label class="t">지금 블로그에서 가장 고민되는 점<em>*</em><small>복수 선택</small></label>
+          <div class="chips">
+            <label><input type="checkbox" name="concerns" value="글 쓸 시간이 없어요"><span>글 쓸 시간이 없어요</span></label>
+            <label><input type="checkbox" name="concerns" value="검색에 잘 나오지 않아요"><span>검색에 잘 나오지 않아요</span></label>
+            <label><input type="checkbox" name="concerns" value="방문은 있는데 문의·예약으로 이어지지 않아요"><span>방문은 있는데 문의·예약으로 이어지지 않아요</span></label>
+            <label><input type="checkbox" name="concerns" value="무엇을 써야 할지 모르겠어요"><span>무엇을 써야 할지 모르겠어요</span></label>
+            <label><input type="checkbox" name="concerns" value="의료광고·광고 기준이 걱정돼요"><span>의료광고·광고 기준이 걱정돼요</span></label>
+            <label><input type="checkbox" name="concerns" value="기타"><span>기타</span></label>
+          </div>
         </div>
-      </div>
-      <div class="field full"><label class="t">원하는 형태 (복수 선택)</label>
-        <div class="chips">
-          <label><input type="checkbox" name="format" value="원데이 특강"><span>원데이 특강</span></label>
-          <label><input type="checkbox" name="format" value="소수 기수 과정"><span>소수 기수 과정</span></label>
-          <label><input type="checkbox" name="format" value="녹화 강의"><span>녹화 강의</span></label>
-          <label><input type="checkbox" name="format" value="1:1 세팅"><span>1:1 세팅</span></label>
-          <label><input type="checkbox" name="format" value="블로그 대행 문의"><span>블로그 대행 문의</span></label>
+        <div class="field full"><label class="t">라린리브레를 어떻게 알게 되셨나요?<small>복수 선택</small></label>
+          <div class="chips">
+            <label><input type="checkbox" name="source" value="네이버 검색"><span>네이버 검색</span></label>
+            <label><input type="checkbox" name="source" value="라린리브레 블로그"><span>라린리브레 블로그</span></label>
+            <label><input type="checkbox" name="source" value="스레드"><span>스레드</span></label>
+            <label><input type="checkbox" name="source" value="인스타그램"><span>인스타그램</span></label>
+            <label><input type="checkbox" name="source" value="지인 소개"><span>지인 소개</span></label>
+            <label><input type="checkbox" name="source" value="기타"><span>기타</span></label>
+          </div>
         </div>
-      </div>
-      <div class="field full"><label class="t">라린리브레를 어떻게 알게 되셨나요?</label>
-        <div class="chips">
-          <label><input type="checkbox" name="source" value="스레드"><span>스레드</span></label>
-          <label><input type="checkbox" name="source" value="인스타그램"><span>인스타그램</span></label>
-          <label><input type="checkbox" name="source" value="유튜브"><span>유튜브</span></label>
-          <label><input type="checkbox" name="source" value="네이버 블로그"><span>네이버 블로그</span></label>
-          <label><input type="checkbox" name="source" value="지인 소개"><span>지인 소개</span></label>
-          <label><input type="checkbox" name="source" value="기타"><span>기타</span></label>
+        <div class="field full"><label class="t" for="message">더 남기고 싶은 말씀<small>선택</small></label><textarea id="message" name="message" maxlength="2000" placeholder="블로그 운영 상황, 원하시는 방향, 궁금한 점 등"></textarea></div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="field full">
+          <label class="agree"><input type="checkbox" id="privacy"><span><b>[필수] 개인정보 수집 및 이용에 동의합니다.</b>
+            <details><summary>내용 보기</summary><div>수집 항목: 업체명, 성함·직책, 연락처, 이메일(선택), 블로그 주소<br>수집 및 이용 목적: 블로그 무료 진단 결과 전달 및 상담<br>보유 및 이용 기간: 상담 종료 후 1년 보관 후 파기<br>동의하지 않을 수 있으며, 이 경우 신청이 제한됩니다.</div></details></span></label>
         </div>
+        <div id="msg" role="status"></div>
+        <div class="submit-row">
+          <button type="submit" class="pill violet" id="btn">무료 진단 신청하기 →</button>
+          <span class="note">작은 문의도 소중하게 답변해드립니다.</span>
+        </div>
+      </form>
+      <div class="done" id="done">
+        <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>진단 신청이 접수되었어요</h3>
+        <p>남겨주신 블로그를 직접 살펴보고, 개선점을 정리해 연락드릴게요.<br>급한 문의는 오픈채팅으로 편하게 남겨주세요.</p>
+        <a href="https://open.kakao.com/o/sNfpIl3g" target="_blank" rel="noopener" class="pill kakao">💬 오픈채팅으로 문의하기</a>
       </div>
-      <div class="field full"><label class="t" for="message">더 남기고 싶은 말씀</label><textarea id="message" name="message" maxlength="2000" placeholder="요즘 고민, 궁금한 점, 원하는 일정 등을 편하게 적어주세요."></textarea></div>
-      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="field full">
-        <label class="agree"><input type="checkbox" id="privacy" name="privacy_agree"><span>[필수] 개인정보 수집·이용에 동의합니다.
-          <details><summary>자세히 보기</summary>수집 항목: 성함, 연락처, 이메일(선택), 신청 내용 · 목적: AI 강의 일정 안내 및 문의 응대 · 보유 기간: 안내 종료 후 1년 보관 후 파기. 동의하지 않으실 수 있으며, 이 경우 신청이 제한됩니다.</details></span></label>
-        <label class="agree" style="margin-top:8px"><input type="checkbox" id="marketing" name="marketing_agree"><span>[선택] 새 강의·무료 자료 소식을 받아볼게요.</span></label>
-      </div>
-      <div class="submit-row">
-        <button type="submit" class="btn btn-dark" id="submitBtn">대기 신청하기 →</button>
-        <span id="msg" role="status"></span>
-      </div>
-    </form>
-    <div class="done" id="done">
-      <h3>신청이 접수되었어요. 감사합니다 🌿</h3>
-      <p>강의 일정이 열리면 남겨주신 연락처로 가장 먼저 안내드릴게요. 그 전에 궁금한 점이 있으면 오픈채팅으로 편하게 물어봐 주세요.</p>
-      <p style="margin-top:18px"><a href="https://open.kakao.com/o/sNfpIl3g" target="_blank" rel="noopener" class="btn btn-dark">오픈채팅으로 문의하기</a></p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">07 · ALSO</div>
-      <div><h2>블로그 대행과 편집디자인도 하고 있어요</h2></div>
-    </div>
-    <div class="other">
-      <a href="https://form.naver.com/response/HjJLryGBRaS" target="_blank" rel="noopener"><div class="lv">BLOG</div><b>블로그 무료 진단 신청 →</b><span>병원·한의원·학원 등 원장님 블로그를 직접 살펴보고 개선점을 보내드려요. 대행 계약을 강요하지 않습니다.</span></a>
-      <a href="https://open.kakao.com/o/sNfpIl3g" target="_blank" rel="noopener"><div class="lv">EDITORIAL</div><b>편집디자인 협업 문의 →</b><span>책, 가이드북, 브로슈어 등 25년 경력의 편집디자인 프로젝트를 함께해요.</span></a>
     </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-no">08 · FAQ</div>
-      <div><h2>자주 묻는 질문</h2></div>
+    <div class="center">
+      <div class="tag">FAQ</div>
+      <h2 class="h2">자주 묻는 질문</h2>
     </div>
     <div class="faq">
-      <details><summary>개발이나 코딩을 전혀 몰라도 괜찮을까요?</summary><p>네. 저도 개발자가 아니에요. 강의는 코드 없이 쓸 수 있는 도구와, 화면을 보면서 따라 할 수 있는 순서로 진행합니다.</p></details>
-      <details><summary>어떤 AI 도구를 쓰나요? 유료 결제가 필요한가요?</summary><p>챗GPT, 클로드, 제미나이, 노션 같은 도구를 주로 다뤄요. 무료로 시작할 수 있는 방법부터 안내하고, 유료 플랜이 꼭 필요한 경우에는 미리 말씀드립니다.</p></details>
-      <details><summary>강의 일정과 금액은 언제 알 수 있나요?</summary><p>대기 신청해주신 분께 일정과 금액을 먼저 안내드려요. 신청은 결제가 아니며, 안내를 받아보신 뒤 결정하시면 됩니다.</p></details>
-      <details><summary>AI로 쓴 글, 티가 나지 않을까요?</summary><p>그래서 ‘내 말투’ 만들기와 마지막 손질을 가장 중요하게 다뤄요. AI는 초안과 반복 작업을 맡고, 읽히는 글은 직접 완성하는 흐름을 배웁니다.</p></details>
-      <details><summary>강의 말고 그냥 맡기고 싶어요.</summary><p>블로그 대행과 1:1 세팅도 하고 있어요. 위의 블로그 무료 진단을 신청하시거나 오픈채팅으로 문의해주세요.</p></details>
+      <details><summary><span><b>Q.</b>글은 누가 쓰나요?</span></summary><p>대표가 직접 씁니다. 발행 전 초안을 공유드리고, 수정 의견을 반영한 뒤 최종 발행합니다.</p></details>
+      <details><summary><span><b>Q.</b>효과는 언제부터 나타나나요?</span></summary><p>블로그는 단기 광고가 아니라 장기적으로 쌓이는 브랜드 자산입니다. 꾸준히 쌓여야 검색 유입이 시작됩니다.</p></details>
+      <details><summary><span><b>Q.</b>우리 업종도 잘 아실 수 있나요?</span></summary><p>한의원·세무·학원 업종을 중심으로 작업하고 있습니다. 첫 상담에서 업종 특성과 주요 고객을 충분히 파악한 뒤 시작합니다.</p></details>
+      <details><summary><span><b>Q.</b>계약 기간이 정해져 있나요?</span></summary><p>최소 3개월을 권장합니다. 장기 계약은 강요하지 않습니다. 결과로 다시 선택받는 구조로 일합니다.</p></details>
+      <details><summary><span><b>Q.</b>명함이나 배너도 함께 맡길 수 있나요?</span></summary><p>Deluxe 플랜부터 포함됩니다. 블로그와 같은 브랜드 톤으로 제작하기 때문에 별도 브리핑 없이 바로 진행할 수 있습니다.</p></details>
+      <details><summary><span><b>Q.</b>무료 진단을 받으면 꼭 계약해야 하나요?</span></summary><p>아닙니다. 진단은 무료이며, 상담 후 대행 계약을 강요하지 않습니다. 지금 블로그에서 무엇을 고치면 좋을지 기준을 가져가시는 것만으로도 충분합니다.</p></details>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <div class="motto">빠르게가 아니라,<br><span>오래 남게.</span></div>
-      <div class="sns">
-        <a href="https://www.threads.com/@larene.livre" target="_blank" rel="noopener">Threads</a>
-        <a href="https://www.instagram.com/larene.livre/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://blog.naver.com/serepia2402" target="_blank" rel="noopener">Naver Blog</a>
-        <a href="https://open.kakao.com/o/sNfpIl3g" target="_blank" rel="noopener">오픈채팅</a>
+    <div class="ftop">
+      <div>
+        <svg width="56" height="46" style="color:#d9d5ea;margin-bottom:18px"><use href="#ll"/></svg>
+        <h3>빠르게가 아니라,<br><span>오래 남게.</span></h3>
+      </div>
+      <div class="fbtn">
+        <a href="#apply" class="pill violet">무료 진단 신청</a>
+        <a href="https://open.kakao.com/o/sNfpIl3g" target="_blank" rel="noopener" class="pill kakao">💬 오픈채팅</a>
       </div>
     </div>
-    <div class="copy"><span>© 2026 라린리브레 Larene Livre · 블로그마케팅 · 편집디자인 · AI 강의</span><span>혼자 일하는 대표님의 일과 마음을 자유롭게 합니다.</span></div>
+    <div class="fbot">
+      <div><a href="https://blog.naver.com/serepia2402" target="_blank" rel="noopener">네이버 블로그</a><a href="https://www.instagram.com/larene.livre/" target="_blank" rel="noopener">인스타그램</a><a href="https://www.threads.com/@larene.livre" target="_blank" rel="noopener">스레드</a></div>
+      <div>© 2026 라린리브레 Larene Livre · 브랜드 블로그대행 · 편집디자인</div>
+    </div>
   </div>
 </footer>
 
 <script>
-  // ===== Supabase 설정 (공개 가능한 publishable/anon 키만 사용) =====
   const SUPABASE_URL = "https://cechfejbrrrvrjiekxep.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_WEQwc2LH1fP_D9tbJ4LI3g_E2cit5Ez";
+  const SUPABASE_KEY = "sb_publishable_WEQwc2LH1fP_D9tbJ4LI3g_E2cit5Ez"; // 공개용 키 (저장만 가능)
 
-  // reveal on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll); onScroll();
+
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  const form = document.getElementById('applyForm');
-  const msg = document.getElementById('msg');
-  const btn = document.getElementById('submitBtn');
-  const vals = n => [...form.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value);
+  const f = document.getElementById('f'), msg = document.getElementById('msg'), btn = document.getElementById('btn');
+  const checked = n => [...f.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value);
+  const fail = (t, el) => { msg.textContent = t; if (el) el.focus(); };
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    msg.className = ''; msg.textContent = '';
-    if (form.website.value) return; // spam
-    const name = form.name.value.trim();
-    const phone = form.phone.value.trim();
-    if (!name) { msg.className = 'err'; msg.textContent = '성함을 적어주세요.'; form.name.focus(); return; }
-    if (!/^[0-9+\-\s()]{8,20}$/.test(phone)) { msg.className = 'err'; msg.textContent = '연락처를 확인해주세요.'; form.phone.focus(); return; }
-    if (!form.privacy_agree.checked) { msg.className = 'err'; msg.textContent = '개인정보 수집·이용에 동의해주세요.'; return; }
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault(); msg.textContent = '';
+    if (f.website.value) return;
+    const v = k => f[k].value.trim();
+    if (!v('company')) return fail('업체명을 적어주세요.', f.company);
+    if (!v('name')) return fail('성함과 직책을 적어주세요.', f.name);
+    if (!/^[0-9+\-\s()]{8,20}$/.test(v('phone'))) return fail('연락처를 확인해주세요.', f.phone);
+    if (!v('blog_url')) return fail('진단받을 블로그 주소를 적어주세요.', f.blog_url);
+    const industry = (f.querySelector('input[name="industry"]:checked') || {}).value;
+    if (!industry) return fail('업종을 선택해주세요.');
+    const concerns = checked('concerns');
+    if (!concerns.length) return fail('고민되는 점을 하나 이상 골라주세요.');
+    if (!document.getElementById('privacy').checked) return fail('개인정보 수집 및 이용에 동의해주세요.');
 
-    const params = new URLSearchParams(location.search);
+    const q = new URLSearchParams(location.search);
     const payload = {
-      name, phone,
-      email: form.email.value.trim() || null,
-      job: form.job.value || null,
-      ai_level: (form.querySelector('input[name="ai_level"]:checked') || {}).value || null,
-      goals: vals('goals'),
-      format: vals('format'),
-      source: vals('source'),
-      message: form.message.value.trim() || null,
+      company: v('company'), name: v('name'), phone: v('phone'),
+      email: v('email') || null, blog_url: v('blog_url'), industry, concerns,
+      source: checked('source'), message: v('message') || null,
       privacy_agree: true,
-      marketing_agree: form.marketing_agree.checked,
-      utm_source: params.get('utm_source') || params.get('from') || null,
+      utm_source: q.get('utm_source') || q.get('from') || null,
       referrer: document.referrer || null
     };
-
     btn.disabled = true; btn.textContent = '보내는 중…';
     try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/lecture_applications`, {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/blog_diagnosis_requests`, {
         method: 'POST',
-        headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error(await res.text());
-      form.style.display = 'none';
+      f.style.display = 'none';
       document.getElementById('done').style.display = 'block';
-      document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
     } catch (err) {
       console.error(err);
-      msg.className = 'err';
-      msg.textContent = '전송이 잠시 안 되고 있어요. 오픈채팅으로 남겨주시면 바로 확인할게요.';
+      fail('전송이 잠시 안 되고 있어요. 오픈채팅으로 남겨주시면 바로 확인할게요.');
     } finally {
-      btn.disabled = false; btn.textContent = '대기 신청하기 →';
+      btn.disabled = false; btn.textContent = '무료 진단 신청하기 →';
     }
   });
 </script>
